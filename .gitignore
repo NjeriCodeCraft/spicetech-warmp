@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+
+# Local env & secrets
+.env*.local
+!.env.example
+
+# Temporary local testing artifacts (adjust to match your actual filenames)
+*.local-test.*
+tmp-test/
