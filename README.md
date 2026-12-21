@@ -9,6 +9,13 @@ A responsive to-do list app built for the SpiceTech warm-up exercise. Users crea
 - Supabase Auth and PostgreSQL with Row Level Security
 - Vercel deployment target
 
+## Team contributions
+
+- **Ann — Task 1:** Authentication, sessions, and route protection
+- **Brandon — Task 2:** Private list creation, rename, and deletion
+- **Faith — Task 3:** Item creation, editing, completion, and deletion
+- **Testing and QA:** Hellen and Martin
+
 ## Run locally
 
 1. Install dependencies with `npm install`.
@@ -39,11 +46,14 @@ Never commit `.env.local` or a Supabase service-role key. The browser and server
 - `npx tsc --noEmit`
 - `npx next build --webpack`
 
+Hellen and Martin handled testing and QA. The repository does not currently include an automated end-to-end test runner.
+
 ## Deployment and submission status
 
-The app is configured for a Vercel deployment, but a public deployment URL and a dedicated judging account still need to be created and verified. Create the judging account through the deployed sign-up page, add sample lists/items, and share its credentials with the judges through the team's approved private channel. Do not put the password in this repository.
+The app is configured for a Vercel deployment, but a public deployment URL and a dedicated judging account still need to be created and verified. After deployment, create the judging account through the sign-up page, add sample lists and a mix of open and completed items, then share its credentials with the judges through the team's approved private channel. Do not put the password in this repository.
 
 ## Known limitations
 
 - Email confirmation behavior depends on the Supabase Auth settings for the project.
-- No automated end-to-end test runner is configured; verify sign-up, sign-in, list and item mutations, and cross-account access against the team's Supabase project before submission.
+- Live deployment and cross-account access should be checked against the team's Supabase project before submission.
+
