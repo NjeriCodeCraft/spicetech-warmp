@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# Little by Little — To-Do Lists
 
-## Getting Started
+A responsive to-do list app built for the SpiceTech warm-up exercise. Users create private lists, add items, edit them, and mark them complete.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Next.js App Router and TypeScript
+- Tailwind CSS
+- Supabase Auth and PostgreSQL with Row Level Security
+- Vercel deployment target
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install dependencies with `npm install`.
+2. Create `.env.local` in the project root with your Supabase project values:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
+   ```
 
-## Learn More
+3. In the Supabase SQL editor, run [`supabase/schema.sql`](supabase/schema.sql).
+4. Start the development server with `npm run dev` and open <http://localhost:3000>.
 
-To learn more about Next.js, take a look at the following resources:
+Never commit `.env.local` or a Supabase service-role key. The browser and server code use the public publishable key with the signed-in user's session; PostgreSQL Row Level Security enforces ownership.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Email and password sign-up, sign-in, sign-out, and persisted Supabase sessions
+- Password confirmation during sign-up and clear validation feedback
+- Private lists with create, rename, and confirmed delete
+- Items with create, inline edit, done/open toggle, delete, and open/done filters
+- Per-list open/done counts, progress display, responsive layouts, and reduced-motion styling
+- Server-side Supabase reads and mutations with user ownership checks and RLS
 
-## Deploy on Vercel
+## Checks
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `npm run lint`
+- `npx tsc --noEmit`
+- `npx next build --webpack`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment and submission status
+
+The app is configured for a Vercel deployment, but a public deployment URL and a dedicated judging account still need to be created and verified. Create the judging account through the deployed sign-up page, add sample lists/items, and share its credentials with the judges through the team's approved private channel. Do not put the password in this repository.
+
+## Known limitations
+
+- Email confirmation behavior depends on the Supabase Auth settings for the project.
+- No automated end-to-end test runner is configured; verify sign-up, sign-in, list and item mutations, and cross-account access against the team's Supabase project before submission.
